@@ -1,0 +1,31 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: containers
+  namespace: argocd
+spec:
+  commonUpdateSettings:
+    updateStrategy: digest
+    platforms:
+      - linux/amd64
+
+  writeBackConfig:
+    method: git:secret:argocd/home-lab-workloads-writer
+    gitConfig:
+      branch: main
+      writeBackTarget: kustomization
+
+  applicationRefs:
+    - namePattern: factorio
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: factorio
+          imageName: factoriotools/factorio:stable
+          manifestTargets:
+            kustomize:
+              name: factoriotools/factorio

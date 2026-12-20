@@ -5,3 +5,7 @@ resources:
   - pvc.yaml
   - deployment.yaml
   - service.yaml
+
+images:
+  - name: factoriotools/factorio
+    newTag: stable
