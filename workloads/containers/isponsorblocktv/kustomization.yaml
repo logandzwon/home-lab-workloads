@@ -8,3 +8,5 @@ resources:
 images:
   - name: ghcr.io/dmunozv04/isponsorblocktv
     newTag: latest
+    newName: ghcr.io/dmunozv04/isponsorblocktv
+    digest: sha256:d1e876636754fb2b54490feebe3af4a321f7f2a932a2d57b67b2a667eea40823
