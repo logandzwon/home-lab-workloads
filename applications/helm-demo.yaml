@@ -7,7 +7,7 @@ spec:
   project: sandbox
 
   source:
-    repoURL: git@github.com:logandzwon/home-lab-Argo-CD.git
+    repoURL: git@github.com:logandzwon/home-lab-workloads.git
     targetRevision: main
     path: workloads/containers/helm-demo
     helm:

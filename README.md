@@ -1,1 +1,1 @@
-# home-lab-Argo-CD
+# home-lab-workloads

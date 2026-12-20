@@ -7,7 +7,7 @@ spec:
   description: Experimental workloads and GitOps learning
 
   sourceRepos:
-    - git@github.com:logandzwon/home-lab-Argo-CD.git
+    - git@github.com:logandzwon/home-lab-workloads.git
 
   destinations:
     - server: https://kubernetes.default.svc
