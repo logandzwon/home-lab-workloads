@@ -3,3 +3,8 @@ kind: Kustomization
 
 resources:
   - namespace.yaml
+  - deployment.yaml
+
+images:
+  - name: ghcr.io/dmunozv04/isponsorblocktv
+    newTag: latest
