@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: palworld
+  annotations:
+    metallb.io/loadBalancerIPs: "10.0.40.104"
+    external-dns.alpha.kubernetes.io/hostname: palworld.k8s.rachelleela.com
+    dns.rachelleela.com/internal: "true"
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Cluster
+
+  selector:
+    app: palworld
+
+  ports:
+    - name: game
+      port: 8211
+      targetPort: game
+      protocol: UDP
+
+    - name: query
+      port: 27015
+      targetPort: query
+      protocol: UDP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: palworld-rest-api
+spec:
+  type: ClusterIP
+
+  selector:
+    app: palworld
+
+  ports:
+    - name: rest-api
+      port: 8212
+      targetPort: rest-api
+      protocol: TCP

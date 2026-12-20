@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: palworld
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: palworld
+
+  template:
+    metadata:
+      labels:
+        app: palworld
+
+    spec:
+      terminationGracePeriodSeconds: 120
+
+      containers:
+        - name: palworld
+          image: thijsvanloef/palworld-server-docker:latest
+          imagePullPolicy: Always
+
+          ports:
+            - name: game
+              containerPort: 8211
+              protocol: UDP
+
+            - name: query
+              containerPort: 27015
+              protocol: UDP
+
+            - name: rest-api
+              containerPort: 8212
+              protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: palworld-config
+            - secretRef:
+                name: palworld-credentials
+
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              memory: 6Gi
+
+          volumeMounts:
+            - name: data
+              mountPath: /palworld
+
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: palworld-data

@@ -3,3 +3,10 @@ kind: Kustomization
 
 resources:
   - pvc.yaml
+  - configmap.yaml
+  - deployment.yaml
+  - service.yaml
+
+images:
+  - name: thijsvanloef/palworld-server-docker
+    newTag: latest

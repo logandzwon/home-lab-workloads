@@ -29,3 +29,17 @@ spec:
           manifestTargets:
             kustomize:
               name: factoriotools/factorio
+
+    - namePattern: palworld
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: palworld
+          imageName: thijsvanloef/palworld-server-docker:latest
+          manifestTargets:
+            kustomize:
+              name: thijsvanloef/palworld-server-docker
