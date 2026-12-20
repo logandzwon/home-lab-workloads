@@ -3,9 +3,7 @@ kind: Kustomization
 
 resources:
   - factorio.yaml
-  - helm-demo.yaml
   - image-updater-policies.yaml
-  - nginx-demo.yaml
   - palworld.yaml
 
 commonAnnotations:
