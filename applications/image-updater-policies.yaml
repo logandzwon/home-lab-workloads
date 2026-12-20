@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: image-updater-policies
+  namespace: argocd
+spec:
+  project: gitops
+
+  source:
+    repoURL: git@github.com:logandzwon/home-lab-workloads.git
+    targetRevision: main
+    path: image-updaters
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
