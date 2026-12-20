@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: factorio
+  namespace: factorio
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: factorio
+  template:
+    metadata:
+      labels:
+        app: factorio
+    spec:
+      terminationGracePeriodSeconds: 120
+      containers:
+        - name: factorio
+          image: factoriotools/factorio:latest
+          imagePullPolicy: Always
+          ports:
+            - name: game
+              containerPort: 34197
+              protocol: UDP
+            - name: rcon
+              containerPort: 27015
+              protocol: TCP
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: UPDATE_MODS_ON_START
+              value: "true"
+          envFrom:
+            - secretRef:
+                name: factorio-credentials
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              memory: 4Gi
+          volumeMounts:
+            - name: data
+              mountPath: /factorio
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: factorio-data
