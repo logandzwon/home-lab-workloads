@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - factorio.yaml
+  - isponsorblocktv.yaml
   - image-updater-policies.yaml
   - palworld.yaml
 
