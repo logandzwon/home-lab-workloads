@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: palworld
+  namespace: argocd
+spec:
+  project: containers
+
+  source:
+    repoURL: git@github.com:logandzwon/home-lab-workloads.git
+    targetRevision: main
+    path: workloads/containers/palworld
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: palworld
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true
