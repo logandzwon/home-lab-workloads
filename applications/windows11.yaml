@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: windows11
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: virtual-machines
+
+  source:
+    repoURL: git@github.com:logandzwon/home-lab-workloads.git
+    targetRevision: main
+    path: workloads/virtual-machines/windows11
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: windows11
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true

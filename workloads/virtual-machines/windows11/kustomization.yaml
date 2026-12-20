@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: windows11
+
+resources:
+  - storage.yaml
+  - virtualmachine.yaml
