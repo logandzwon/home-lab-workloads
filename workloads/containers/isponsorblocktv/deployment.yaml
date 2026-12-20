@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: isponsorblocktv
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: isponsorblocktv
+
+  template:
+    metadata:
+      labels:
+        app: isponsorblocktv
+
+    spec:
+      initContainers:
+        - name: initialize-config
+          image: busybox:1.37
+          command:
+            - sh
+            - -ec
+            - |
+              cp /config-source/config.json /app/data/config.json
+              chmod 600 /app/data/config.json
+
+          volumeMounts:
+            - name: config-source
+              mountPath: /config-source
+              readOnly: true
+
+            - name: data
+              mountPath: /app/data
+
+      containers:
+        - name: isponsorblocktv
+          image: ghcr.io/dmunozv04/isponsorblocktv:latest
+          imagePullPolicy: Always
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+
+      volumes:
+        - name: config-source
+          secret:
+            secretName: isponsorblocktv-config
+
+        - name: data
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi

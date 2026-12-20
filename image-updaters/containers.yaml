@@ -43,3 +43,17 @@ spec:
           manifestTargets:
             kustomize:
               name: thijsvanloef/palworld-server-docker
+
+    - namePattern: isponsorblocktv
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: isponsorblocktv
+          imageName: ghcr.io/dmunozv04/isponsorblocktv:latest
+          manifestTargets:
+            kustomize:
+              name: ghcr.io/dmunozv04/isponsorblocktv
