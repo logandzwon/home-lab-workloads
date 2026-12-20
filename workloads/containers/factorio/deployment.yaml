@@ -4,7 +4,7 @@ metadata:
   name: factorio
   namespace: factorio
 spec:
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   selector:
