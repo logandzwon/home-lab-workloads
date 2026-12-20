@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: virtual-machines
+  namespace: argocd
+spec:
+  description: KubeVirt virtual machine workloads
+
+  sourceRepos:
+    - git@github.com:logandzwon/home-lab-workloads.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: windows11
+
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+
+  orphanedResources:
+    warn: true
