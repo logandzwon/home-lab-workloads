@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: sandbox
+  namespace: argocd
+spec:
+  description: Experimental workloads and GitOps learning
+
+  sourceRepos:
+    - git@github.com:logandzwon/home-lab-Argo-CD.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: sandbox
+
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+
+  orphanedResources:
+    warn: true

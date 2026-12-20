@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: factorio
+  namespace: argocd
+spec:
+  project: containers
+
+  source:
+    repoURL: git@github.com:logandzwon/home-lab-Argo-CD.git
+    targetRevision: main
+    path: workloads/containers/factorio
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: factorio
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true
