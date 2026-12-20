@@ -7,7 +7,7 @@ spec:
   project: containers
 
   source:
-    repoURL: git@github.com:logandzwon/home-lab-workloads.git
+    repoURL: git@github.com:logandzwon/home-lab-Argo-CD.git
     targetRevision: main
     path: workloads/containers/factorio
 
