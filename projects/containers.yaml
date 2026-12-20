@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: containers
+  namespace: argocd
+spec:
+  description: Containerized application workloads
+
+  sourceRepos:
+    - git@github.com:logandzwon/home-lab-workloads.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: factorio
+
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+
+  orphanedResources:
+    warn: true
