@@ -17,31 +17,53 @@ spec:
     spec:
       serviceAccountName: mc-router
       containers:
-        - name: mc-router
-          image: itzg/mc-router:latest
-          imagePullPolicy: Always
-          args:
-            - --in-kube-cluster
-            - --auto-scale-up
-            - --auto-scale-down
-            - --auto-scale-down-after=5m
-            - --auto-scale-asleep-motd=Server sleeping - connect to wake!
-            - --auto-scale-loading-motd=Server starting...
-            - --auto-scale-wake-kick-message=Server starting. Please reconnect shortly.
-          env:
-            - name: KUBE_NAMESPACE
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.namespace
-            - name: TZ
-              value: America/New_York
-          ports:
-            - name: minecraft
-              containerPort: 25565
-              protocol: TCP
-          resources:
-            requests:
-              cpu: 100m
-              memory: 64Mi
-            limits:
-              memory: 256Mi
+      - name: mc-router
+        image: itzg/mc-router:latest
+        imagePullPolicy: Always
+        args:
+        - --in-kube-cluster
+        - --auto-scale-up
+        - --auto-scale-down
+        - --auto-scale-down-after=5m
+        - --auto-scale-asleep-motd=Server sleeping - connect to wake!
+        - --auto-scale-loading-motd=Server starting...
+        - --auto-scale-wake-kick-message=Server starting. Please reconnect shortly.
+        env:
+        - name: KUBE_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: TZ
+          value: America/New_York
+        - name: WEBHOOK_URL
+          value: http://127.0.0.1:8080/event
+        ports:
+        - name: minecraft
+          containerPort: 25565
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            memory: 256Mi
+      - name: svc-router
+        image: jschuler99/svc-router:latest
+        imagePullPolicy: Always
+        env:
+        - name: API_BINDING
+          value: 127.0.0.1:8080
+        - name: SVC_BINDING
+          value: 0.0.0.0:24454
+        - name: TZ
+          value: America/New_York
+        ports:
+        - name: voice
+          containerPort: 24454
+          protocol: UDP
+        resources:
+          requests:
+            cpu: 50m
+            memory: 32Mi
+          limits:
+            memory: 128Mi

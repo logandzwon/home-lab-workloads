@@ -1,15 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 resources:
-  - serviceaccount.yaml
-  - role.yaml
-  - rolebinding.yaml
-  - deployment.yaml
-  - service.yaml
-
+- serviceaccount.yaml
+- role.yaml
+- rolebinding.yaml
+- deployment.yaml
+- service.yaml
 images:
-  - name: itzg/mc-router
-    newTag: latest
-    newName: itzg/mc-router
-    digest: sha256:4bec621e4f1db1e1b92dea297f5aeb8dcccd557eb44190568111c37e42beeb92
+- name: itzg/mc-router
+  newTag: latest
+  newName: itzg/mc-router
+  digest: sha256:4bec621e4f1db1e1b92dea297f5aeb8dcccd557eb44190568111c37e42beeb92
+- name: jschuler99/svc-router
+  newTag: latest

@@ -4,14 +4,18 @@ metadata:
   name: mc-router
   namespace: minecraft
   annotations:
-    metallb.io/loadBalancerIPs: "10.0.40.105"
+    metallb.io/loadBalancerIPs: 10.0.40.105
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Cluster
   selector:
     app: mc-router
   ports:
-    - name: minecraft
-      port: 25565
-      targetPort: minecraft
-      protocol: TCP
+  - name: minecraft
+    port: 25565
+    targetPort: minecraft
+    protocol: TCP
+  - name: voice
+    port: 24454
+    targetPort: voice
+    protocol: UDP

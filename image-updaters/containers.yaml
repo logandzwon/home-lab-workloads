@@ -8,123 +8,119 @@ spec:
     updateStrategy: digest
     forceUpdate: true
     platforms:
-      - linux/amd64
-
+    - linux/amd64
   writeBackConfig:
     method: git:secret:argocd/home-lab-workloads-writer
     gitConfig:
       branch: main
       writeBackTarget: kustomization
-
   applicationRefs:
-    - namePattern: factorio
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: factorio
-          imageName: factoriotools/factorio:stable
-          manifestTargets:
-            kustomize:
-              name: factoriotools/factorio
-
-    - namePattern: palworld
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: palworld
-          imageName: thijsvanloef/palworld-server-docker:latest
-          manifestTargets:
-            kustomize:
-              name: thijsvanloef/palworld-server-docker
-
-    - namePattern: isponsorblocktv
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: isponsorblocktv
-          imageName: ghcr.io/dmunozv04/isponsorblocktv:latest
-          manifestTargets:
-            kustomize:
-              name: ghcr.io/dmunozv04/isponsorblocktv
-
-    - namePattern: minecraft-mindcraft
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: minecraft
-          imageName: itzg/minecraft-server:java21
-          manifestTargets:
-            kustomize:
-              name: itzg/minecraft-server
-
-    - namePattern: minecraft-prehistoric-prelude
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: minecraft
-          imageName: itzg/minecraft-server:java21
-          manifestTargets:
-            kustomize:
-              name: itzg/minecraft-server
-
-    - namePattern: minecraft-theharpyexpress
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: minecraft
-          imageName: itzg/minecraft-server:java21
-          manifestTargets:
-            kustomize:
-              name: itzg/minecraft-server
-
-    - namePattern: minecraft-theharpyexpressextended
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: minecraft
-          imageName: itzg/minecraft-server:java21
-          manifestTargets:
-            kustomize:
-              name: itzg/minecraft-server
-
-    - namePattern: mc-router
-      labelSelectors:
-        matchExpressions:
-          - key: image-updates
-            operator: NotIn
-            values:
-              - disabled
-      images:
-        - alias: mc-router
-          imageName: itzg/mc-router:latest
-          manifestTargets:
-            kustomize:
-              name: itzg/mc-router
+  - namePattern: factorio
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: factorio
+      imageName: factoriotools/factorio:stable
+      manifestTargets:
+        kustomize:
+          name: factoriotools/factorio
+  - namePattern: palworld
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: palworld
+      imageName: thijsvanloef/palworld-server-docker:latest
+      manifestTargets:
+        kustomize:
+          name: thijsvanloef/palworld-server-docker
+  - namePattern: isponsorblocktv
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: isponsorblocktv
+      imageName: ghcr.io/dmunozv04/isponsorblocktv:latest
+      manifestTargets:
+        kustomize:
+          name: ghcr.io/dmunozv04/isponsorblocktv
+  - namePattern: minecraft-mindcraft
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: minecraft
+      imageName: itzg/minecraft-server:java21
+      manifestTargets:
+        kustomize:
+          name: itzg/minecraft-server
+  - namePattern: minecraft-prehistoric-prelude
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: minecraft
+      imageName: itzg/minecraft-server:java21
+      manifestTargets:
+        kustomize:
+          name: itzg/minecraft-server
+  - namePattern: minecraft-theharpyexpress
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: minecraft
+      imageName: itzg/minecraft-server:java21
+      manifestTargets:
+        kustomize:
+          name: itzg/minecraft-server
+  - namePattern: minecraft-theharpyexpressextended
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: minecraft
+      imageName: itzg/minecraft-server:java21
+      manifestTargets:
+        kustomize:
+          name: itzg/minecraft-server
+  - namePattern: mc-router
+    labelSelectors:
+      matchExpressions:
+      - key: image-updates
+        operator: NotIn
+        values:
+        - disabled
+    images:
+    - alias: mc-router
+      imageName: itzg/mc-router:latest
+      manifestTargets:
+        kustomize:
+          name: itzg/mc-router
+    - alias: svc-router
+      imageName: jschuler99/svc-router:latest
+      manifestTargets:
+        kustomize:
+          name: jschuler99/svc-router
