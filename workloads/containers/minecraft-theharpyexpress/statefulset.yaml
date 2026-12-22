@@ -1,19 +1,17 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
-  name: minecraft-theharpyexpressextended
+  name: minecraft-theharpyexpress
   namespace: minecraft
 spec:
   replicas: 0
-  strategy:
-    type: Recreate
   selector:
     matchLabels:
-      app: minecraft-theharpyexpressextended
+      app: minecraft-theharpyexpress
   template:
     metadata:
       labels:
-        app: minecraft-theharpyexpressextended
+        app: minecraft-theharpyexpress
     spec:
       terminationGracePeriodSeconds: 120
       containers:
@@ -81,13 +79,13 @@ spec:
         - name: PRE_START_SCRIPT
           value: /hooks/configure-voicechat.sh
         - name: MODRINTH_MODPACK
-          value: the-harpy-express-extended
+          value: harpy-express
         - name: MODRINTH_VERSION
-          value: 3.8.141
+          value: 1.4.1
         - name: LEVEL
-          value: saves/The Harpy Express §9(Extended)§8
+          value: saves/The Harpy Express
         - name: ICON
-          value: https://cdn.modrinth.com/data/2i0gqJXe/505a0dbf0be1877d846b3744831ee458aa66d3a6.png
+          value: https://cdn.modrinth.com/data/qusMP4Bj/1c935eb0f9d1a8e2762ff0bfdb6b1fd6c44b7627.png
         resources:
           requests:
             cpu: 1000m
@@ -103,8 +101,11 @@ spec:
       volumes:
       - name: data
         persistentVolumeClaim:
-          claimName: minecraft-theharpyexpressextended-data
+          claimName: minecraft-theharpyexpress-data
       - name: hooks
         configMap:
-          name: minecraft-theharpyexpressextended-hooks
+          name: minecraft-theharpyexpress-hooks
           defaultMode: 493
+  serviceName: minecraft-theharpyexpress
+  updateStrategy:
+    type: RollingUpdate

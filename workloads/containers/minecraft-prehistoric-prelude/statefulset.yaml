@@ -1,12 +1,10 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: minecraft-prehistoric-prelude
   namespace: minecraft
 spec:
   replicas: 0
-  strategy:
-    type: Recreate
   selector:
     matchLabels:
       app: minecraft-prehistoric-prelude
@@ -96,3 +94,6 @@ spec:
       - name: data
         persistentVolumeClaim:
           claimName: minecraft-prehistoric-prelude-data
+  serviceName: minecraft-prehistoric-prelude
+  updateStrategy:
+    type: RollingUpdate

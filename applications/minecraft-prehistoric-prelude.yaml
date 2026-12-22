@@ -16,7 +16,7 @@ spec:
     namespace: minecraft
   ignoreDifferences:
   - group: apps
-    kind: Deployment
+    kind: StatefulSet
     jsonPointers:
     - /spec/replicas
   syncPolicy:

@@ -3,6 +3,11 @@ kind: Service
 metadata:
   name: minecraft-theharpyexpressextended
   namespace: minecraft
+  annotations:
+    mc-router.itzg.me/externalServerName: theharpyexpressextended,theharpyexpressextended.rachelleela.com
+    mc-router.itzg.me/autoScaleUp: 'true'
+    mc-router.itzg.me/autoScaleDown: 'true'
+    mc-router.itzg.me/autoScaleWaitTimeout: 10m
 spec:
   type: ClusterIP
   selector:

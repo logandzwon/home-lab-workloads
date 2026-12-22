@@ -1,12 +1,10 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: minecraft-mindcraft
   namespace: minecraft
 spec:
   replicas: 0
-  strategy:
-    type: Recreate
   selector:
     matchLabels:
       app: minecraft-mindcraft
@@ -86,3 +84,6 @@ spec:
       - name: data
         persistentVolumeClaim:
           claimName: minecraft-mindcraft-data
+  serviceName: minecraft-mindcraft
+  updateStrategy:
+    type: RollingUpdate
