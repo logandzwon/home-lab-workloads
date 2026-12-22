@@ -4,6 +4,9 @@ metadata:
   name: minecraft-theharpyexpressextended
   namespace: minecraft
   annotations:
+    dns.rachelleela.com/internal: "true"
+    external-dns-internal.rachelleela.com/hostname: "theharpyexpressextended.rachelleela.com"
+    external-dns-internal.rachelleela.com/target: "10.0.40.105"
     mc-router.itzg.me/externalServerName: theharpyexpressextended,theharpyexpressextended.rachelleela.com
     mc-router.itzg.me/autoScaleUp: 'true'
     mc-router.itzg.me/autoScaleDown: 'true'
