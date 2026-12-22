@@ -9,4 +9,4 @@ images:
 - name: itzg/minecraft-server
   newTag: java21
   newName: itzg/minecraft-server
-  digest: sha256:f23bc50813294653e24c4b11d1df2fb66393ef10959385da8f4674e5df3f3253
+  digest: sha256:57d5817128b463e22b197faf22344781ee482311b5dae90cf18f00bd17ddb878
