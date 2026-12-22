@@ -4,7 +4,13 @@ metadata:
   name: mc-router
   namespace: minecraft
   annotations:
-    metallb.io/loadBalancerIPs: 10.0.40.105
+    metallb.io/loadBalancerIPs: "10.0.40.105"
+    dns.rachelleela.com/internal: "true"
+    external-dns-internal.rachelleela.com/hostname: >-
+      mindcraft.rachelleela.com,
+      prehistoric.rachelleela.com,
+      harpyexpress.rachelleela.com,
+      theharpyexpressextended.rachelleela.com
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Cluster
