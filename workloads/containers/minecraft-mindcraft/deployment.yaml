@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft-mindcraft
+  namespace: minecraft
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: minecraft-mindcraft
+  template:
+    metadata:
+      labels:
+        app: minecraft-mindcraft
+    spec:
+      terminationGracePeriodSeconds: 120
+      containers:
+      - name: minecraft
+        image: itzg/minecraft-server:java21
+        imagePullPolicy: Always
+        ports:
+        - name: game
+          containerPort: 25565
+          protocol: TCP
+        env:
+        - name: EULA
+          value: 'TRUE'
+        - name: TZ
+          value: America/New_York
+        - name: USE_AIKAR_FLAGS
+          value: 'false'
+        - name: USE_MEOWICE_FLAGS
+          value: 'true'
+        - name: ALLOW_FLIGHT
+          value: 'true'
+        - name: ENABLE_COMMAND_BLOCK
+          value: 'true'
+        - name: ENABLE_ROLLING_LOGS
+          value: 'true'
+        - name: PAUSE_WHEN_EMPTY_SECONDS
+          value: '-1'
+        - name: PLAYER_IDLE_TIMEOUT
+          value: '900'
+        - name: MOTD
+          value: A Dzw server, powered by the DZW Constitution   ;)
+        - name: UID
+          value: '1000'
+        - name: GID
+          value: '1000'
+        - name: MAX_PLAYERS
+          value: '4'
+        - name: PVP
+          value: 'false'
+        - name: OPS
+          value: LunaticLolo,shockedechoes
+        - name: ONLINE_MODE
+          value: 'true'
+        - name: ENFORCE_SECURE_PROFILE
+          value: 'false'
+        - name: TYPE
+          value: FABRIC
+        - name: VERSION
+          value: 1.21.6
+        - name: INIT_MEMORY
+          value: 1G
+        - name: MAX_MEMORY
+          value: 3G
+        - name: DIFFICULTY
+          value: '1'
+        - name: EXISTING_OPS_FILE
+          value: SYNC_FILE_MERGE_LIST
+        - name: MODRINTH_PROJECTS
+          value: fabric-api,easyauth,bad-mobs-fabric
+        resources:
+          requests:
+            cpu: 500m
+            memory: 2Gi
+          limits:
+            memory: 4Gi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: minecraft-mindcraft-data

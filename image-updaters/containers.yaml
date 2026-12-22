@@ -58,3 +58,59 @@ spec:
           manifestTargets:
             kustomize:
               name: ghcr.io/dmunozv04/isponsorblocktv
+
+    - namePattern: minecraft-mindcraft
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: minecraft
+          imageName: itzg/minecraft-server:java21
+          manifestTargets:
+            kustomize:
+              name: itzg/minecraft-server
+
+    - namePattern: minecraft-prehistoric-prelude
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: minecraft
+          imageName: itzg/minecraft-server:java21
+          manifestTargets:
+            kustomize:
+              name: itzg/minecraft-server
+
+    - namePattern: minecraft-theharpyexpress
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: minecraft
+          imageName: itzg/minecraft-server:java21
+          manifestTargets:
+            kustomize:
+              name: itzg/minecraft-server
+
+    - namePattern: minecraft-theharpyexpressextended
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: minecraft
+          imageName: itzg/minecraft-server:java21
+          manifestTargets:
+            kustomize:
+              name: itzg/minecraft-server

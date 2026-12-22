@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft-prehistoric-prelude
+  namespace: minecraft
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: minecraft-prehistoric-prelude
+  template:
+    metadata:
+      labels:
+        app: minecraft-prehistoric-prelude
+    spec:
+      terminationGracePeriodSeconds: 120
+      containers:
+      - name: minecraft
+        image: itzg/minecraft-server:java21
+        imagePullPolicy: Always
+        ports:
+        - name: game
+          containerPort: 25565
+          protocol: TCP
+        - name: voice
+          containerPort: 24454
+          protocol: UDP
+        env:
+        - name: EULA
+          value: 'TRUE'
+        - name: TZ
+          value: America/New_York
+        - name: USE_AIKAR_FLAGS
+          value: 'false'
+        - name: USE_MEOWICE_FLAGS
+          value: 'true'
+        - name: ALLOW_FLIGHT
+          value: 'true'
+        - name: ENABLE_COMMAND_BLOCK
+          value: 'true'
+        - name: ENABLE_ROLLING_LOGS
+          value: 'true'
+        - name: PAUSE_WHEN_EMPTY_SECONDS
+          value: '-1'
+        - name: PLAYER_IDLE_TIMEOUT
+          value: '900'
+        - name: MOTD
+          value: A Dzw server, powered by the DZW Constitution   ;)
+        - name: UID
+          value: '1000'
+        - name: GID
+          value: '1000'
+        - name: MAX_PLAYERS
+          value: '4'
+        - name: PVP
+          value: 'false'
+        - name: OPS
+          value: LunaticLolo,shockedechoes
+        - name: ONLINE_MODE
+          value: 'true'
+        - name: ENFORCE_SECURE_PROFILE
+          value: 'false'
+        - name: TYPE
+          value: AUTO_CURSEFORGE
+        - name: VERSION
+          value: 1.21.1
+        - name: INIT_MEMORY
+          value: 4G
+        - name: MAX_MEMORY
+          value: 8G
+        - name: DIFFICULTY
+          value: '3'
+        - name: CF_EXCLUDE_MODS
+          value: fowlplay
+        - name: CF_FORCE_SYNCHRONIZE
+          value: 'true'
+        - name: CF_PAGE_URL
+          value: https://www.curseforge.com/minecraft/modpacks/prehistoric-prelude-official-modpack
+        - name: CF_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: curseforge-api
+              key: api-key
+        resources:
+          requests:
+            cpu: 1000m
+            memory: 5Gi
+          limits:
+            memory: 10Gi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: minecraft-prehistoric-prelude-data

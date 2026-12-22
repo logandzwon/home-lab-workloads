@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: minecraft-theharpyexpressextended-hooks
+  namespace: minecraft
+data:
+  configure-voicechat.sh: "#!/usr/bin/env bash\nset -euo pipefail\n\nCONFIG=\"/data/config/voicechat/voicechat-server.properties\"\
+    \nVOICE_HOST=\"${VOICE_CHAT_HOST:-24454}\"\n\nmkdir -p \"$(dirname \"$CONFIG\"\
+    )\"\n\nif [[ -f \"$CONFIG\" ]]; then\n    if grep -q '^voice_host=' \"$CONFIG\"\
+    ; then\n        sed -i \"s|^voice_host=.*|voice_host=${VOICE_HOST}|\" \"$CONFIG\"\
+    \n    else\n        printf '\\nvoice_host=%s\\n' \"$VOICE_HOST\" >> \"$CONFIG\"\
+    \n    fi\nelse\n    cat > \"$CONFIG\" <<EOF\nport=24454\nbind_address=\nvoice_host=${VOICE_HOST}\n\
+    EOF\nfi\n\necho \"[voicechat] Configured voice_host=${VOICE_HOST}\"\n"

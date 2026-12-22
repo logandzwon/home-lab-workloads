@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: minecraft-prehistoric-prelude
+  namespace: minecraft
+spec:
+  type: ClusterIP
+  selector:
+    app: minecraft-prehistoric-prelude
+  ports:
+  - name: game
+    port: 25565
+    targetPort: game
+    protocol: TCP
+  - name: voice
+    port: 24454
+    targetPort: voice
+    protocol: UDP

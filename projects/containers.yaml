@@ -17,6 +17,9 @@ spec:
     - server: https://kubernetes.default.svc
       namespace: isponsorblocktv
 
+    - server: https://kubernetes.default.svc
+      namespace: minecraft
+
   clusterResourceWhitelist:
     - group: ''
       kind: Namespace

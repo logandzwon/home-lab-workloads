@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft-theharpyexpressextended
+  namespace: minecraft
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: minecraft-theharpyexpressextended
+  template:
+    metadata:
+      labels:
+        app: minecraft-theharpyexpressextended
+    spec:
+      terminationGracePeriodSeconds: 120
+      containers:
+      - name: minecraft
+        image: itzg/minecraft-server:java21
+        imagePullPolicy: Always
+        ports:
+        - name: game
+          containerPort: 25565
+          protocol: TCP
+        - name: voice
+          containerPort: 24454
+          protocol: UDP
+        env:
+        - name: EULA
+          value: 'TRUE'
+        - name: TZ
+          value: America/New_York
+        - name: USE_AIKAR_FLAGS
+          value: 'false'
+        - name: USE_MEOWICE_FLAGS
+          value: 'true'
+        - name: ALLOW_FLIGHT
+          value: 'true'
+        - name: ENABLE_COMMAND_BLOCK
+          value: 'true'
+        - name: ENABLE_ROLLING_LOGS
+          value: 'true'
+        - name: PAUSE_WHEN_EMPTY_SECONDS
+          value: '-1'
+        - name: PLAYER_IDLE_TIMEOUT
+          value: '900'
+        - name: MOTD
+          value: A Dzw server, powered by the DZW Constitution   ;)
+        - name: UID
+          value: '1000'
+        - name: GID
+          value: '1000'
+        - name: TYPE
+          value: MODRINTH
+        - name: VERSION
+          value: 1.21.1
+        - name: INIT_MEMORY
+          value: 2G
+        - name: MAX_MEMORY
+          value: 6G
+        - name: DIFFICULTY
+          value: peaceful
+        - name: MODE
+          value: adventure
+        - name: PVP
+          value: 'true'
+        - name: ALLOW_NETHER
+          value: 'false'
+        - name: SPAWN_ANIMALS
+          value: 'false'
+        - name: SPAWN_MONSTERS
+          value: 'false'
+        - name: SPAWN_NPCS
+          value: 'false'
+        - name: VIEW_DISTANCE
+          value: '32'
+        - name: VOICE_CHAT_HOST
+          value: '24454'
+        - name: PRE_START_SCRIPT
+          value: /hooks/configure-voicechat.sh
+        - name: MODRINTH_MODPACK
+          value: the-harpy-express-extended
+        - name: MODRINTH_VERSION
+          value: 3.8.141
+        - name: LEVEL
+          value: saves/The Harpy Express §9(Extended)§8
+        - name: ICON
+          value: https://cdn.modrinth.com/data/2i0gqJXe/505a0dbf0be1877d846b3744831ee458aa66d3a6.png
+        resources:
+          requests:
+            cpu: 1000m
+            memory: 3Gi
+          limits:
+            memory: 8Gi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: hooks
+          mountPath: /hooks
+          readOnly: true
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: minecraft-theharpyexpressextended-data
+      - name: hooks
+        configMap:
+          name: minecraft-theharpyexpressextended-hooks
+          defaultMode: 493

@@ -6,6 +6,10 @@ resources:
   - isponsorblocktv.yaml
   - factorio.yaml
   - palworld.yaml
+  - minecraft-mindcraft.yaml
+  - minecraft-prehistoric-prelude.yaml
+  - minecraft-theharpyexpress.yaml
+  - minecraft-theharpyexpressextended.yaml
 
 commonAnnotations:
   argocd.argoproj.io/sync-wave: "0"
