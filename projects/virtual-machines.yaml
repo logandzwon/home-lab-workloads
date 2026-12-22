@@ -9,7 +9,7 @@ spec:
   sourceRepos:
     - git@github.com:logandzwon/home-lab-workloads.git
 
-  destinations:
+  destinations: []
 
   clusterResourceWhitelist:
     - group: ''
