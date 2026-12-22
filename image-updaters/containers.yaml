@@ -6,6 +6,7 @@ metadata:
 spec:
   commonUpdateSettings:
     updateStrategy: digest
+    forceUpdate: true
     platforms:
       - linux/amd64
 
