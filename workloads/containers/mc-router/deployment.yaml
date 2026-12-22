@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mc-router
+  namespace: minecraft
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mc-router
+  template:
+    metadata:
+      labels:
+        app: mc-router
+    spec:
+      serviceAccountName: mc-router
+      containers:
+        - name: mc-router
+          image: itzg/mc-router:latest
+          imagePullPolicy: Always
+          args:
+            - --in-kube-cluster
+            - --auto-scale-up
+            - --auto-scale-down
+            - --auto-scale-down-after=5m
+            - --auto-scale-asleep-motd=Server sleeping - connect to wake!
+            - --auto-scale-loading-motd=Server starting...
+            - --auto-scale-wake-kick-message=Server starting. Please reconnect shortly.
+          env:
+            - name: KUBE_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: TZ
+              value: America/New_York
+          ports:
+            - name: minecraft
+              containerPort: 25565
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 256Mi

@@ -10,6 +10,7 @@ resources:
   - minecraft-prehistoric-prelude.yaml
   - minecraft-theharpyexpress.yaml
   - minecraft-theharpyexpressextended.yaml
+  - mc-router.yaml
 
 commonAnnotations:
   argocd.argoproj.io/sync-wave: "0"

@@ -114,3 +114,17 @@ spec:
           manifestTargets:
             kustomize:
               name: itzg/minecraft-server
+
+    - namePattern: mc-router
+      labelSelectors:
+        matchExpressions:
+          - key: image-updates
+            operator: NotIn
+            values:
+              - disabled
+      images:
+        - alias: mc-router
+          imageName: itzg/mc-router:latest
+          manifestTargets:
+            kustomize:
+              name: itzg/mc-router
