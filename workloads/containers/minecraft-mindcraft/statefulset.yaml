@@ -70,7 +70,7 @@ spec:
         - name: EXISTING_OPS_FILE
           value: SYNC_FILE_MERGE_LIST
         - name: MODRINTH_PROJECTS
-          value: fabric-api,easyauth,bad-mobs-fabric
+          value: fabric-api,easyauth:1epBsiQS,bad-mobs-fabric
         resources:
           requests:
             cpu: 500m
