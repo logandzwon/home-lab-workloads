@@ -11,3 +11,5 @@ resources:
 images:
   - name: itzg/mc-router
     newTag: latest
+    newName: itzg/mc-router
+    digest: sha256:4bec621e4f1db1e1b92dea297f5aeb8dcccd557eb44190568111c37e42beeb92
