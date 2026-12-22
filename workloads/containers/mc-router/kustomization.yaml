@@ -13,3 +13,5 @@ images:
   digest: sha256:4bec621e4f1db1e1b92dea297f5aeb8dcccd557eb44190568111c37e42beeb92
 - name: jschuler99/svc-router
   newTag: latest
+  newName: jschuler99/svc-router
+  digest: sha256:4716cae1ac778e41e981687787b8c5eaeedf8d4a9cc5905178f0c90f881a2ca4
