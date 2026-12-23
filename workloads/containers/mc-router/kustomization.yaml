@@ -10,7 +10,7 @@ images:
 - name: itzg/mc-router
   newTag: latest
   newName: itzg/mc-router
-  digest: sha256:4bec621e4f1db1e1b92dea297f5aeb8dcccd557eb44190568111c37e42beeb92
+  digest: sha256:8683703c343501d7f5f611ed939e88fa0c92029a58d6610f87d3f8717a069483
 - name: jschuler99/svc-router
   newTag: latest
   newName: jschuler99/svc-router
