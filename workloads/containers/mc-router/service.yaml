@@ -4,7 +4,8 @@ metadata:
   name: mc-router
   namespace: minecraft
   annotations:
-    metallb.io/loadBalancerIPs: "10.0.40.105"
+    metallb.io/address-pool: services-static
+    metallb.io/loadBalancerIPs: "10.0.41.105"
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Cluster

@@ -6,7 +6,7 @@ metadata:
   annotations:
     dns.rachelleela.com/internal: "true"
     external-dns-internal.rachelleela.com/hostname: "harpyexpress.rachelleela.com"
-    external-dns-internal.rachelleela.com/target: "10.0.40.105"
+    external-dns-internal.rachelleela.com/target: "10.0.41.105"
     mc-router.itzg.me/externalServerName: harpyexpress,harpyexpress.rachelleela.com
     mc-router.itzg.me/autoScaleUp: 'true'
     mc-router.itzg.me/autoScaleDown: 'true'

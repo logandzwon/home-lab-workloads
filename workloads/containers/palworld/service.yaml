@@ -3,7 +3,8 @@ kind: Service
 metadata:
   name: palworld
   annotations:
-    metallb.io/loadBalancerIPs: "10.0.40.104"
+    metallb.io/address-pool: services-static
+    metallb.io/loadBalancerIPs: "10.0.41.104"
     external-dns.alpha.kubernetes.io/hostname: palworld.k8s.rachelleela.com
     dns.rachelleela.com/internal: "true"
 spec:

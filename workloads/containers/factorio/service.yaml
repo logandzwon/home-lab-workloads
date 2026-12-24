@@ -4,7 +4,8 @@ metadata:
   name: factorio
   namespace: factorio
   annotations:
-    metallb.io/loadBalancerIPs: "10.0.40.103"
+    metallb.io/address-pool: services-static
+    metallb.io/loadBalancerIPs: "10.0.41.103"
     external-dns.alpha.kubernetes.io/hostname: factorio.k8s.rachelleela.com
     dns.rachelleela.com/internal: "true"
 spec:
