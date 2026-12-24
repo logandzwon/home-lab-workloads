@@ -6,7 +6,7 @@ metadata:
   annotations:
     metallb.io/address-pool: services-static
     metallb.io/loadBalancerIPs: "10.0.41.103"
-    external-dns.alpha.kubernetes.io/hostname: factorio.k8s.rachelleela.com
+    external-dns-internal.rachelleela.com/hostname: factorio.k8s.rachelleela.com
     dns.rachelleela.com/internal: "true"
 spec:
   type: LoadBalancer
