@@ -5,8 +5,12 @@ metadata:
   annotations:
     metallb.io/address-pool: services-static
     metallb.io/loadBalancerIPs: "10.0.41.104"
-    external-dns-internal.rachelleela.com/hostname: palworld.k8s.rachelleela.com
     dns.rachelleela.com/internal: "true"
+    external-dns-internal.rachelleela.com/hostname: "palworld.rachelleela.com"
+    dns.rachelleela.com/public: "true"
+    external-dns.kubernetes.io/hostname: "palworld.rachelleela.com"
+    external-dns.kubernetes.io/target: "home.rachelleela.com"
+    external-dns.kubernetes.io/cloudflare-proxied: "false"
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Cluster

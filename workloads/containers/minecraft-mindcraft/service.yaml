@@ -6,6 +6,10 @@ metadata:
   annotations:
     dns.rachelleela.com/internal: "true"
     external-dns-internal.rachelleela.com/hostname: "mindcraft.rachelleela.com"
+    dns.rachelleela.com/public: "true"
+    external-dns.kubernetes.io/hostname: "mindcraft.rachelleela.com"
+    external-dns.kubernetes.io/target: "home.rachelleela.com"
+    external-dns.kubernetes.io/cloudflare-proxied: "false"
     external-dns-internal.rachelleela.com/target: "10.0.41.105"
     mc-router.itzg.me/externalServerName: mindcraft,mindcraft.rachelleela.com
     mc-router.itzg.me/autoScaleUp: 'true'
